@@ -12,7 +12,9 @@ In order to add sbteclipse, just add the below setting to the relevant plugin de
 
 ::
 
-  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse" % "2.0.0-M1")
+  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.0.0-M2")
+
+Attention: Make sure you use *sbteclipse-plugin*! There is also an artifact *sbteclipse-core*, which doesn't add the command *eclipse* automatically and is mainly meant for integration purpose.
 
 After adding the sbteclipse plugin like this, you should either start sbt or, if it was already started, reload the current session by executing the *reload* command. If everything worked, you should have the new command *eclipse* available. Now read on about [[how to use sbteclipse|Using-sbteclipse]].
 

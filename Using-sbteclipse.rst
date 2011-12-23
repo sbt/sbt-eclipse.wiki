@@ -28,11 +28,12 @@ Settings
 
 - *withSource: Boolean* - Download and link sources for library dependencies? Defaults to *false*.
 
+- *configurations: Set[Configuration]* - The configurations to take into account. Defaults to *Set(Compile, Test)*.
+
+- *createSrc: EclipseCreateSrc.ValueSet* - The source kinds to be included. Defaults to *EclipseCreateSrc.Default* (which is *ValueSet(Unmanaged, Source))*.
 
 Advanced settings
 -----------------
-
-- *commandName: String* - The name of the command. Defaults to *eclipse*.
 
 - *classpathEntryCollector: PartialFunction[ClasspathEntry, ClasspathEntry]* - Determines how classpath entries are filtered and transformed before written into XML. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
 
