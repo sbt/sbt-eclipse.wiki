@@ -32,10 +32,13 @@ Settings
 
 - *createSrc: EclipseCreateSrc.ValueSet* - The source kinds to be included. Defaults to *EclipseCreateSrc.Default* (which is *ValueSet(Unmanaged, Source))*.
 
+
 Advanced settings
 -----------------
 
 - *classpathEntryCollector: PartialFunction[ClasspathEntry, ClasspathEntry]* - Determines how classpath entries are filtered and transformed before written into XML. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
+
+- *preTasks: Seq[TaskKey[_]]* - The tasks to be evaluated prior to creating the Eclipse project definition. Defaults to empty sequence.
 
 
 Options
