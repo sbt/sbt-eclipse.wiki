@@ -13,6 +13,6 @@ Have fun with Scala_, sbt_ and Eclipse_!
 
 .. _`sbt`: http://github.com/harrah/xsbt/
 .. _`Eclipse`: http://www.eclipse.org/
-.. _`sbt mailing list`: mailto:simple-build-tool@googlegroups.com
+.. _`sbt mailing list`: http://groups.google.com/group/simple-build-tool
 .. _`README`: http://github.com/typesafehub/sbteclipse/
 .. _`Scala`: http://www.scala-lang.org/
