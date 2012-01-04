@@ -36,7 +36,7 @@ In both cases, you have to either prefix the below setting keys with *EclipseKey
 
 - *configurations: Set[Configuration]* - The configurations to take into account. Defaults to *Set(Compile, Test)*.
 
-- *createSrc: EclipseCreateSrc.ValueSet* - The source kinds to be included. Defaults to *EclipseCreateSrc.Default* (which is *ValueSet(Unmanaged, Source))*.
+- *createSrc: EclipseCreateSrc.ValueSet* - The source kinds to be included. Possible kinds are *Unmanaged*, *Managed*, *Source* and *Resource*. Defaults to *EclipseCreateSrc.Default* (which is *ValueSet(Unmanaged, Source))*.
 
 
 Advanced settings
