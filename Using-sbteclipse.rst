@@ -22,6 +22,12 @@ In order to import these projects into Eclipse, please open a workspace which sh
 Settings
 --------
 
+The following settings, or more precisely setting keys, are defined in the singleton object *EclipseKeys* which is a member of the *com.typesafe.sbteclipse.plugin.EclipsePlugin* plugin. This follows the `plugins best practices`_ in order to avoid name clashes between various plugins.
+
+In `.sbt build definitions`_ all plugin members are automaically wild-card imported which means you can use *EclipseKeys* without an import clause. If you are using a `.scala build definition`_, you have to import *com.typesafe.sbteclipse.plugin.EclipsePlugin.EclipseKeys*.
+
+In both cases, you have to either prefix the below setting keys with *EclipseKeys*, e.g. *EclipseKeys.withSource*, or you have to import the setting keys, e.g. via a wildcard import clause.
+
 - *executionEnvironment: Option[EclipseExecutionEnvironment.Value]* - The optional Eclipse execution environment. Defaults to *None*.
 
 - *skipParents: Boolean* - Skip creating Eclipse files for parent project? Defaults to *true*.
@@ -45,3 +51,8 @@ Options
 -------
 
 TODO
+
+
+.. _`plugins best practices`: http://github.com/harrah/xsbt/wiki/Plugins-Best-Practices
+.. _`.sbt build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Basic-Def
+.. _`.scala build definition`: http://github.com/harrah/xsbt/wiki/Getting-Started-Full-Def
