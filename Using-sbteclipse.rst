@@ -24,35 +24,92 @@ Settings
 
 The following settings, or more precisely setting keys, are defined in the singleton object *EclipseKeys* which is a member of the *com.typesafe.sbteclipse.plugin.EclipsePlugin* plugin. This follows the `plugins best practices`_ in order to avoid name clashes between various plugins.
 
-In `.sbt build definitions`_ all plugin members are automaically wild-card imported which means you can use *EclipseKeys* without an import clause. If you are using a `.scala build definition`_, you have to import *com.typesafe.sbteclipse.plugin.EclipsePlugin.EclipseKeys*.
+In `.sbt build definitions`_ (*build.sbt* files) all plugin members are automaically wild-card imported which means you can use *EclipseKeys* without an import clause. If you are using `.scala build definitions`_ (*Build.scala* files), you have to import *com.typesafe.sbteclipse.plugin.EclipsePlugin.EclipseKeys*.
 
 In both cases, you have to either prefix the below setting keys with *EclipseKeys*, e.g. *EclipseKeys.withSource*, or you have to import the setting keys, e.g. via a wildcard import clause.
 
-- *executionEnvironment: Option[EclipseExecutionEnvironment.Value]* - The optional Eclipse execution environment. Defaults to *None*.
 
-- *skipParents: Boolean* - Skip creating Eclipse files for parent project? Defaults to *true*.
+executionEnvironment
+++++++++++++++++++++
 
-- *withSource: Boolean* - Download and link sources for library dependencies? Defaults to *false*.
+This setting of type *Option[EclipseExecutionEnvironment.Value]*, which defaults to *None*, can be used to specify an optional `Eclipse execution environment`_. The available values are the *Value* members of the *EclipseExecutionEnvironment* enumeration: *JavaSE17*, *JavaSE16*, *J2SE15*, *J2SE14*, *J2SE13*, *J2SE12* and *JRE11*.
 
-- *configurations: Set[Configuration]* - The configurations to take into account. Defaults to *Set(Compile, Test)*.
+Example:
 
-- *createSrc: EclipseCreateSrc.ValueSet* - The source kinds to be included. Possible kinds are *Unmanaged*, *Managed*, *Source* and *Resource*. Defaults to *EclipseCreateSrc.Default* (which is *ValueSet(Unmanaged, Source))*.
+::
+
+  EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
+
+
+skipParents
++++++++++++
+
+This setting of type *Boolean*, which defaults to *true*, tells sbteclipse whether creating Eclipse project definitions should be skipped for parent projects. If your parent projects are merely folders aggregating sub projects, then using *true* will ease importing all your sub projects into Eclipse using the *Import Wizard* like described above by reducing the number of necessary "runs".
+
+Attention: This is a build level setting, not a project level one!
+
+Example:
+
+::
+
+  EclipseKeys.skipParents in ThisBuild := false
+
+
+withSource
+++++++++++
+
+This setting of type *Boolean*, which defaults to *false*, lets you control whether sbteclipse should try to download source artifacts and create Eclipse source attachments for library dependencies.
+
+Example:
+
+::
+
+  EclipseKeys.withSource := true
 
 
 Advanced settings
 -----------------
 
-- *classpathEntryTransformerFactory: SettingKey[EclipseClasspathEntryTransformerFactory]* - Creates a transformer for classpath entries. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
+Attention: The following settings are for advanced users only. Please make sure you know what you are doing!
 
-- *preTasks: Seq[TaskKey[_]]* - The tasks to be evaluated prior to creating the Eclipse project definition. Defaults to empty sequence.
+
+classpathEntryTransformerFactory
+++++++++++++++++++++++++++++++++
+
+This setting of type *SettingKey[EclipseClasspathEntryTransformerFactory]* creates a transformer for classpath entries. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
+
+
+configurations
+++++++++++++++
+
+This setting of type *Set[Configuration]* lets you control the configurations to take into account. It defaults to *Set(Compile, Test)*.
+
+
+createSrc
++++++++++
+
+This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *Unmanaged*, *Managed*, *Source* and *Resource*. It defaults to *EclipseCreateSrc.Default*, which comprises *Unmanaged* and *Source*.
+
+
+preTasks
+++++++++
+
+This setting of type *Seq[TaskKey[_]]* lists the tasks to be evaluated prior to creating the Eclipse project definition. It defaults to empty sequence.
 
 
 Options
 -------
 
-TODO
+Some settings are quite unlikely to ever change for a particular build, but others might need to be changed frequently, e.g. the Eclipse execution environment. Of course you could just change the setting temporarily within the sbt session instead of changing these in your build definition. But for the above listed (not advanced) settings sbteclipse offers an even quicker way: options. These can be given after the command and thanks to sbt you have auto-completion available. The following examples show the available options and how to use these:
+
+::
+
+  > eclipse execution-environment=J2SE-1.6
+  > eclipse skip-parents=false
+  > eclipse with-source=true
 
 
 .. _`plugins best practices`: http://github.com/harrah/xsbt/wiki/Plugins-Best-Practices
 .. _`.sbt build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Basic-Def
-.. _`.scala build definition`: http://github.com/harrah/xsbt/wiki/Getting-Started-Full-Def
+.. _`.scala build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Full-Def
+.. _`Eclipse execution environment`: http://wiki.eclipse.org/EE
