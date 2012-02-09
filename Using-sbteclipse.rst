@@ -29,12 +29,24 @@ In `.sbt build definitions`_ (*build.sbt* files) all plugin members are automaic
 In both cases, you have to either prefix the below setting keys with *EclipseKeys*, e.g. *EclipseKeys.withSource*, or you have to import the setting keys, e.g. via a wildcard import clause.
 
 
+createSrc
++++++++++
+
+This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *Unmanaged*, *Managed*, *Source* and *Resource*. It defaults to *EclipseCreateSrc.Default*, which comprises *Unmanaged* and *Source*.
+
+The following example shows how to add the *resources* folders:
+
+::
+
+  EclipseKeys.createSrc := EclipseCreateSrc.Default + EclipseCreateSrc.Resource
+
+
 executionEnvironment
 ++++++++++++++++++++
 
 This setting of type *Option[EclipseExecutionEnvironment.Value]*, which defaults to *None*, can be used to specify an optional `Eclipse execution environment`_. The available values are the *Value* members of the *EclipseExecutionEnvironment* enumeration: *JavaSE17*, *JavaSE16*, *J2SE15*, *J2SE14*, *J2SE13*, *J2SE12* and *JRE11*.
 
-Example:
+The following example shows how to use the execution environment for Java 6:
 
 ::
 
@@ -48,7 +60,7 @@ This setting of type *Boolean*, which defaults to *true*, tells sbteclipse wheth
 
 Attention: This is a build level setting, not a project level one!
 
-Example:
+The following example shows how to not skip creating Eclipse project definitions for parent projects:
 
 ::
 
@@ -60,7 +72,7 @@ withSource
 
 This setting of type *Boolean*, which defaults to *false*, lets you control whether sbteclipse should try to download source artifacts and create Eclipse source attachments for library dependencies.
 
-Example:
+The following example shows how to make sbteclipse create source attachments:
 
 ::
 
@@ -85,12 +97,6 @@ configurations
 This setting of type *Set[Configuration]* lets you control the configurations to take into account. It defaults to *Set(Compile, Test)*.
 
 
-createSrc
-+++++++++
-
-This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *Unmanaged*, *Managed*, *Source* and *Resource*. It defaults to *EclipseCreateSrc.Default*, which comprises *Unmanaged* and *Source*.
-
-
 preTasks
 ++++++++
 
@@ -100,7 +106,7 @@ This setting of type *Seq[TaskKey[_]]* lists the tasks to be evaluated prior to 
 Options
 -------
 
-Some settings are quite unlikely to ever change for a particular build, but others might need to be changed frequently, e.g. the Eclipse execution environment. Of course you could just change the setting temporarily within the sbt session instead of changing these in your build definition. But for the above listed (not advanced) settings sbteclipse offers an even quicker way: options. These can be given after the command and thanks to sbt you have auto-completion available. The following examples show the available options and how to use these:
+Some settings are quite unlikely to ever change for a particular build, but others might need to be changed frequently, e.g. the Eclipse execution environment. Of course you could just change the setting temporarily within the sbt session instead of changing these in your build definition. But for most of the above listed (not advanced) settings sbteclipse offers an even quicker way: options. These can be given after the command and thanks to sbt you have auto-completion available. The following examples show the available options and how to use these:
 
 ::
 
