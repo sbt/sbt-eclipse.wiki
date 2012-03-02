@@ -37,6 +37,16 @@ The following example shows how to add the *resources* folders::
   EclipseKeys.createSrc := EclipseCreateSrc.Default + EclipseCreateSrc.Resource
 
 
+eclipseOutput
++++++++++++++
+
+This setting of type *Option[String]*, which defaults to *None*, lets you control whether sbteclipse should use the same target directories for sbt and Eclipse. If *Some(name)*, sbteclipse will use the given name for the Eclipse output directory.
+
+The following example shows how to make sbteclipse use the given name for the Eclipse output directory::
+
+  EclipseKeys.eclipseOutput := Some(".target")
+
+
 executionEnvironment
 ++++++++++++++++++++
 
