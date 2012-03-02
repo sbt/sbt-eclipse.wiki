@@ -4,9 +4,7 @@ Using sbteclipse
 
 Please make sure that you have installed sbteclipse like described [[here|Installing-sbteclipse]].
 
-sbteclipse provides the command *eclipse* that will create Eclipse project definitions for your sbt build. This command can be configured via sbt settings. Some configuration parameters can even be given via options. As there are sensible defaults for all settings, you don't necessarily have to apply any custom configuration. Just execute the command *eclipse* in an sbt session:
-
-::
+sbteclipse provides the command *eclipse* that will create Eclipse project definitions for your sbt build. This command can be configured via sbt settings. Some configuration parameters can even be given via options. As there are sensible defaults for all settings, you don't necessarily have to apply any custom configuration. Just execute the command *eclipse* in an sbt session::
 
   > eclipse
   [info] About to create Eclipse project files for your project(s).
@@ -34,9 +32,7 @@ createSrc
 
 This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *Unmanaged*, *Managed*, *Source* and *Resource*. It defaults to *EclipseCreateSrc.Default*, which comprises *Unmanaged* and *Source*.
 
-The following example shows how to add the *resources* folders:
-
-::
+The following example shows how to add the *resources* folders::
 
   EclipseKeys.createSrc := EclipseCreateSrc.Default + EclipseCreateSrc.Resource
 
@@ -46,9 +42,7 @@ executionEnvironment
 
 This setting of type *Option[EclipseExecutionEnvironment.Value]*, which defaults to *None*, can be used to specify an optional `Eclipse execution environment`_. The available values are the *Value* members of the *EclipseExecutionEnvironment* enumeration: *JavaSE17*, *JavaSE16*, *J2SE15*, *J2SE14*, *J2SE13*, *J2SE12* and *JRE11*.
 
-The following example shows how to use the execution environment for Java 6:
-
-::
+The following example shows how to use the execution environment for Java 6::
 
   EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
 
@@ -60,11 +54,19 @@ This setting of type *Boolean*, which defaults to *true*, tells sbteclipse wheth
 
 Attention: This is a build level setting, not a project level one!
 
-The following example shows how to not skip creating Eclipse project definitions for parent projects:
-
-::
+The following example shows how to not skip creating Eclipse project definitions for parent projects::
 
   EclipseKeys.skipParents in ThisBuild := false
+
+
+relativizeLibs
+++++++++++++++
+
+This setting of type *Boolean*, which defaults to *true*, lets you control whether sbteclipse should try to use relative paths for the library dependencies. Of course this only applies to managed dependencies when using *retrieveManaged := true* as well as to unmanaged libraries.
+
+The following example shows how to make sbteclipse not use relative paths::
+
+  EclipseKeys.relativizeLibs := false
 
 
 withSource
@@ -72,9 +74,7 @@ withSource
 
 This setting of type *Boolean*, which defaults to *false*, lets you control whether sbteclipse should try to download source artifacts and create Eclipse source attachments for library dependencies.
 
-The following example shows how to make sbteclipse create source attachments:
-
-::
+The following example shows how to make sbteclipse create source attachments::
 
   EclipseKeys.withSource := true
 
@@ -106,9 +106,7 @@ This setting of type *Seq[TaskKey[_]]* lists the tasks to be evaluated prior to 
 Options
 -------
 
-Some settings are quite unlikely to ever change for a particular build, but others might need to be changed frequently, e.g. the Eclipse execution environment. Of course you could just change the setting temporarily within the sbt session instead of changing these in your build definition. But for most of the above listed (not advanced) settings sbteclipse offers an even quicker way: options. These can be given after the command and thanks to sbt you have auto-completion available. The following examples show the available options and how to use these:
-
-::
+Some settings are quite unlikely to ever change for a particular build, but others might need to be changed frequently, e.g. the Eclipse execution environment. Of course you could just change the setting temporarily within the sbt session instead of changing these in your build definition. But for most of the above listed (not advanced) settings sbteclipse offers an even quicker way: options. These can be given after the command and thanks to sbt you have auto-completion available. The following examples show the available options and how to use these::
 
   > eclipse execution-environment=J2SE-1.6
   > eclipse skip-parents=false
