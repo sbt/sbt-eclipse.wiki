@@ -4,7 +4,7 @@ Using sbteclipse
 
 Please make sure that you have installed sbteclipse like described [[here|Installing-sbteclipse]].
 
-sbteclipse provides the command *eclipse* that will create Eclipse project definitions for you sbt build. This command can be configured via sbt settings some of which can be overridden via options. As there are sensible defaults for all settings, you don't necessarily have to apply any custom configuration. Just execute the command *eclipse* in an sbt session:
+sbteclipse provides the command *eclipse* that will create Eclipse project definitions for your sbt build. This command can be configured via sbt settings. Some configuration parameters can even be given via options. As there are sensible defaults for all settings, you don't necessarily have to apply any custom configuration. Just execute the command *eclipse* in an sbt session:
 
 ::
 
