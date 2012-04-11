@@ -95,10 +95,10 @@ Advanced settings
 Attention: The following settings are for advanced users only. Please make sure you know what you are doing!
 
 
-classpathEntryTransformerFactory
-++++++++++++++++++++++++++++++++
+classpathTransformerFactories
++++++++++++++++++++++++++++++
 
-This setting of type *SettingKey[EclipseClasspathEntryTransformerFactory]* creates a transformer for classpath entries. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
+This setting of type *SettingKey[Seq[EclipseTransformerFactory[RewriteRule]]]* creates factories for a rewrite rule for the *.classpath* file.
 
 
 configurations
@@ -111,6 +111,20 @@ preTasks
 ++++++++
 
 This setting of type *Seq[TaskKey[_]]* lists the tasks to be evaluated prior to creating the Eclipse project definition. It defaults to empty sequence.
+
+
+projectTransformerFactories
++++++++++++++++++++++++++++
+
+This setting of type *SettingKey[Seq[EclipseTransformerFactory[RewriteRule]]]* creates factories for a rewrite rule for the *.project* file.
+
+
+classpathEntryTransformerFactory
+++++++++++++++++++++++++++++++++
+
+Deprecated: Use classpathTransformerFactories instead!
+
+This setting of type *SettingKey[EclipseClasspathEntryTransformerFactory]* creates a transformer for classpath entries. The default replaces *scala-library.jar* with the Scala container, *scala-compiler.jar* with the Scala compiler container and passes all others unchanged.
 
 
 Options
