@@ -69,6 +69,16 @@ The following example shows how to not skip creating Eclipse project definitions
   EclipseKeys.skipParents in ThisBuild := false
 
 
+skipProject
++++++++++++
+
+This setting of type *Boolean*, which defaults to *false*, tells sbteclipse whether creating Eclipse project definitions should be skipped for an individual project.
+
+The following example shows how to skip creating Eclipse project definitions for a given project::
+
+  EclipseKeys.skipProject := true
+
+
 relativizeLibs
 ++++++++++++++
 
