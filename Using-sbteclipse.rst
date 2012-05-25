@@ -57,6 +57,16 @@ The following example shows how to use the execution environment for Java 6::
   EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
 
 
+projectFlavor
++++++++++++++
+
+This setting of type *EclipseProjectFlavor.Value*, which defaults to *Scala*, is used to specify which builder and natures Eclipse should use. The available values are the *Value* members of the *EclipseProjectFlavor* enumeration: *Scala*, *Java*.
+
+The following example shows how to use the execution environment for Java 6::
+
+  EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
+
+
 skipParents
 +++++++++++
 
@@ -87,6 +97,16 @@ This setting of type *Boolean*, which defaults to *true*, lets you control wheth
 The following example shows how to make sbteclipse not use relative paths::
 
   EclipseKeys.relativizeLibs := false
+
+
+useProjectId
+++++++++++++
+
+This setting of type *Boolean*, which defaults to *false*, tells sbteclipse whether it should use the project id instead of the project name for the name of the Eclipse project.
+
+The following example shows how to use the project id::
+
+  EclipseKeys.useProjectId := true
 
 
 withSource

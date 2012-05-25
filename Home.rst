@@ -4,7 +4,7 @@ sbteclipse is a plugin for `sbt`_ to create `Eclipse`_ project definitions. That
 
 Currently sbteclipse supports these sbt versions:
 
-- sbt 0.11.2
+- sbt 0.11.3 and 0.12.0-Beta2
 
 In order to get started, please read these documents:
 
