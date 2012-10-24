@@ -2,7 +2,7 @@
 Installing sbteclipse
 =====================
 
-sbteclipse is a plugin for `sbt`_ 0.11.3 and 0.12.0. Please make sure that you are using a supported sbt release. In order to download and install sbt, please refer to the `sbt Getting Started Guide / Setup`_.
+sbteclipse is a plugin for `sbt`_ 0.11.3 and 0.12.x. Please make sure that you are using a supported sbt release. In order to download and install sbt, please refer to the `sbt Getting Started Guide / Setup`_.
 
 As sbteclipse is a plugin for sbt, it is installed like any other sbt plugin, that is by mere configuration. For details about using sbt plugins, please refer to the `sbt Getting Started Guide / Using Plugins`_. 
 
