@@ -167,6 +167,17 @@ Some settings are quite unlikely to ever change for a particular build, but othe
   > eclipse with-source=true
 
 
+Eclipse support for build definition
+------------------------------------
+
+If you want to get Eclipse support for the sbt build definition, e.g. for your *Build.scala* file, follow these steps:
+
+- In the sbt session, execute *reload plugins*
+- Set the name of the build definition project to something meaningful: *set name := "sbt-build"*
+- Execute *eclipse* and then *reload return*
+- Import the build definition project into Eclipse and add the root directory to the build path
+
+
 .. _`plugins best practices`: http://github.com/harrah/xsbt/wiki/Plugins-Best-Practices
 .. _`.sbt build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Basic-Def
 .. _`.scala build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Full-Def
