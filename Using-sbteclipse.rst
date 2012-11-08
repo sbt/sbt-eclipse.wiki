@@ -172,6 +172,7 @@ Eclipse support for build definition
 
 If you want to get Eclipse support for the sbt build definition, e.g. for your *Build.scala* file, follow these steps:
 
+- If you are not using sbteclipse as as global plugin, which is the recommended way, but as a local plugin for your project, you first have to add sbteclipse as a plugin (*addSbtPlugin(...)*) to the build definition project, i.e. to *project/project/plugins.sbt*
 - In the sbt session, execute *reload plugins*
 - Set the name of the build definition project to something meaningful: *set name := "sbt-build"*
 - Execute *eclipse* and then *reload return*
