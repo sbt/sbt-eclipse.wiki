@@ -62,9 +62,9 @@ projectFlavor
 
 This setting of type *EclipseProjectFlavor.Value*, which defaults to *Scala*, is used to specify which builder and natures Eclipse should use. The available values are the *Value* members of the *EclipseProjectFlavor* enumeration: *Scala*, *Java*.
 
-The following example shows how to use the execution environment for Java 6::
+The following example shows how to set the project flavor to *Java*::
 
-  EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
+  EclipseKeys.executionEnvironment := EclipseProjectFlavor.Java
 
 
 skipParents
