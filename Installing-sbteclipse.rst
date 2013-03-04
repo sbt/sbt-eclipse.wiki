@@ -10,7 +10,7 @@ Most probably you can skip the details and just add sbteclipse to your global (r
 
 In order to add the sbteclipse plugin, just add the below setting to the relevant plugin definition, paying attention to blank lines between settings::
 
-  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.1.1")
+  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.1.2")
 
 Attention: Make sure you use *sbteclipse-plugin*! There is also an artifact *sbteclipse-core*, which doesn't add the command *eclipse* automatically and is mainly meant for integration purpose.
 
