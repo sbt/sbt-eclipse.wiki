@@ -64,7 +64,7 @@ This setting of type *EclipseProjectFlavor.Value*, which defaults to *Scala*, is
 
 The following example shows how to set the project flavor to *Java*::
 
-  EclipseKeys.executionEnvironment := EclipseProjectFlavor.Java
+  EclipseKeys.projectFlavor := EclipseProjectFlavor.Java
 
 
 skipParents
