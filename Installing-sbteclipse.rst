@@ -2,7 +2,7 @@
 Installing sbteclipse
 =====================
 
-sbteclipse is a plugin for `sbt`_ 0.12 (sbteclipse 2.2.0) and/or 0.13 (sbteclipse 2.2.0 or higher). Please make sure that you are using a supported sbt release. In order to download and install sbt, please refer to the `sbt Getting Started Guide / Setup`_.
+sbteclipse is a plugin for `sbt`_ 0.13. In order to download and install sbt, please refer to the `sbt Getting Started Guide / Setup`_.
 
 As sbteclipse is a plugin for sbt, it is installed like any other sbt plugin, that is by mere configuration. For details about using sbt plugins, please refer to the `sbt Getting Started Guide / Using Plugins`_. 
 
@@ -10,7 +10,7 @@ Most probably you can skip the details and just add sbteclipse to your global (r
 
 In order to add the sbteclipse plugin, just add the below setting to the relevant plugin definition, paying attention to blank lines between settings::
 
-  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.3.0")
+  addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "2.4.0")
 
 Attention: Make sure you use *sbteclipse-plugin*! There is also an artifact *sbteclipse-core*, which doesn't add the command *eclipse* automatically and is mainly meant for integration purpose.
 
