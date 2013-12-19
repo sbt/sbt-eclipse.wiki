@@ -6,7 +6,7 @@ sbteclipse is a plugin for `sbt`_ 0.13. In order to download and install sbt, pl
 
 As sbteclipse is a plugin for sbt, it is installed like any other sbt plugin, that is by mere configuration. For details about using sbt plugins, please refer to the `sbt Getting Started Guide / Using Plugins`_. 
 
-Most probably you can skip the details and just add sbteclipse to your global (recommended) or local plugin definition. Global plugin are defined in a *plugins.sbt* file in the *~/.sbt/0.13/plugins/* directory and local plugins are defined in a *plugins.sbt* file in the *project/* folder of your project. 
+Most probably you can skip the details and just add sbteclipse to your global (recommended) or local plugin definition. Global plugin are defined in a *plugins.sbt* file in the *~/.sbt/plugins/* directory and local plugins are defined in a *plugins.sbt* file in the *project/* folder of your project. 
 
 In order to add the sbteclipse plugin, just add the below setting to the relevant plugin definition, paying attention to blank lines between settings::
 
