@@ -118,6 +118,14 @@ The following example shows how to make sbteclipse create source attachments::
 
   EclipseKeys.withSource := true
 
+withBundledScalaContainers
+++++++++++
+
+This setting of type *Boolean*, which defaults to *true*, lets you control whether sbteclipse replaces mentions of the scala compiler and library on classpath with a version-less placeholder (referring to whichever scala version the Eclipse ScalaIDE plugin currently runs on).
+
+The following example shows how to make sbteclipse *not* remove version information from the scala compiler & library ::
+
+  EclipseKeys.withBundledScalaContainers := false
 
 Advanced settings
 -----------------
