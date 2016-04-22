@@ -14,8 +14,7 @@ sbteclipse provides the command *eclipse* that will create Eclipse project defin
 
 If you see the message "Successfully created Eclipse project files ..." you will find one or more Eclipse project definitions in your project directory. An Eclipse project definition consists of a *.project* file, a *.classpath* file and optionally files in the *.settings/* folder. If you have a simple project, you will find one Eclipse project definition in the root directory of your project. But if you have a multi-module build, parent projects are skipped by default and Eclipse project definitions will only be created for the "bottom projects".
 
-In order to import these projects into Eclipse, please open a workspace which should be different from the sbt project directory. Then use the *Import Wizard* to import *Existing Projects into Workspace*. Please notice that this wizard, which is part of standard Eclipse, is limited in its abilities to import multiple projects at once. Therefore it might be necessary to run it several times, e.g. if you have a multi-module build and change the setting *skipParents* (see below) to *false*.
-
+In order to import these projects into Eclipse, please open a workspace which should be different from the sbt project directory. Then use the *Import Wizard* to import *Existing Projects into Workspace*.
 
 Settings
 --------
@@ -30,11 +29,11 @@ In both cases, you have to either prefix the below setting keys with *EclipseKey
 createSrc
 +++++++++
 
-This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *Unmanaged*, *Managed*, *Source* and *Resource*. It defaults to *EclipseCreateSrc.Default*, which comprises *Unmanaged* and *Source*.
+This setting of type *EclipseCreateSrc.ValueSet* determines the source kinds to be included. The available kinds are the *Value* members of the *EclipseCreateSrc* enumeration: *ManagedSrc*, *ManagedResources* and  *ManagedClasses*. It defaults to *EclipseCreateSrc.Default*, which comprises *ManagedSrc* and *ManagedResources*.
 
 The following example shows how to add the *resources* folders::
 
-  EclipseKeys.createSrc := EclipseCreateSrc.Default + EclipseCreateSrc.Resource
+  EclipseKeys.createSrc := EclipseCreateSrc.Default + EclipseCreateSrc.ManagedClasses
 
 
 eclipseOutput
@@ -118,6 +117,15 @@ The following example shows how to make sbteclipse create source attachments::
 
   EclipseKeys.withSource := true
 
+withJavadoc
+++++++++++
+
+This setting of type *Boolean*, which defaults to *false*, lets you control whether sbteclipse should try to download JavaDoc artifacts and create Eclipse JavaDoc attachments for library dependencies.
+
+The following example shows how to make sbteclipse create JavaDoc attachments::
+
+  EclipseKeys.withJavadoc := true
+
 withBundledScalaContainers
 ++++++++++
 
@@ -187,7 +195,7 @@ If you want to get Eclipse support for the sbt build definition, e.g. for your *
 - Import the build definition project into Eclipse and add the root directory to the build path
 
 
-.. _`plugins best practices`: http://github.com/harrah/xsbt/wiki/Plugins-Best-Practices
-.. _`.sbt build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Basic-Def
-.. _`.scala build definitions`: http://github.com/harrah/xsbt/wiki/Getting-Started-Full-Def
+.. _`plugins best practices`: http://www.scala-sbt.org/release/docs/Plugins-Best-Practices.html
+.. _`.sbt build definitions`: http://www.scala-sbt.org/release/docs/Basic-Def.html
+.. _`.scala build definitions`: http://www.scala-sbt.org/release/docs/Full-Def.html
 .. _`Eclipse execution environment`: http://wiki.eclipse.org/EE
