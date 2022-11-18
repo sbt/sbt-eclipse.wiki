@@ -56,6 +56,16 @@ The following example shows how to use the execution environment for Java 6::
   EclipseKeys.executionEnvironment := Some(EclipseExecutionEnvironment.JavaSE16)
 
 
+jdtMode
+++++++++++++++++++++
+
+This setting of type *EclipseJDTMode.Value*, which defaults to *Ignore*, can be used to control the writing mode of the *.settings/org.eclipse.jdt.core.prefs* file, e.g. to configure *Java language compatibility* for *Red Hat Java LSP*. The prefs values are derived from the `executionEnvironment`_. The available values are the *Value* members of the *EclipseJDTMode* enumeration: *Ignore*, *Remove*, *Update* and *Overwrite*.
+
+The following example shows how to force a clean write of the prefs file::
+
+  EclipseKeys.jdtMode := EclipseJDTMode.Overwrite
+
+
 projectFlavor
 +++++++++++++
 
@@ -181,6 +191,7 @@ Some settings are quite unlikely to ever change for a particular build, but othe
   > eclipse execution-environment=J2SE-1.6
   > eclipse skip-parents=false
   > eclipse with-source=true
+  > eclipse jdt-mode=Remove
 
 
 Eclipse support for build definition
